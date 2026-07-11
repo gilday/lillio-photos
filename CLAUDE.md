@@ -60,7 +60,7 @@ poetry run pylint lillio_photos
 
 4. **Media Processing**:
    - Photos: `image.url` (and size variants `big`/`timeline`/`thumb`) point directly at an S3 object — sometimes a plain URL, sometimes presigned with `X-Amz-*` query params. Either way a plain unauthenticated GET works; no Lillio session/cookie is required for the S3 domain.
-   - Videos: `video.url` is downloaded the same way. **Untested** — no video activity was available in the account used to reverse-engineer this API, so this path is implemented by analogy with the photo path and Brightwheel's video handling, not verified against real data.
+   - Videos: `video.url` is downloaded the same way (confirmed against a real `.MOV` activity).
    - `build_exif_bytes()`: Constructs EXIF data including timestamps and the activity's `description` field (used as the equivalent of Brightwheel's caption/note — it was empty on every sampled activity, so real-world caption behavior is unconfirmed).
 
 ### API Integration

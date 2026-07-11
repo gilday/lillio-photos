@@ -60,11 +60,3 @@ lillio-photos --email <lillio-account-email> --password <lillio-account-password
 Note: Command line arguments will override any values set in the `.env` file.
 
 The program will exit when all the photos have been saved.
-
-## Known limitations
-
-Lillio's activity feed API did not return any video posts while this tool
-was reverse-engineered, so video downloading is implemented by analogy with
-photo downloading but hasn't been exercised against a real video activity.
-If video downloads fail for you, please open an issue with the error output
-(redacting any URLs that look like signed credentials).
